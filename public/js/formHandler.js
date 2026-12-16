@@ -117,17 +117,11 @@ class FormHandler {
 
             const result = await response.json();
 
-            if (response.ok) {
+            if (response.ok && result.success === true) {
                 this.showStatus('success', result.message || 'Thank you! Your message has been sent successfully. We\'ll get back to you soon.');
                 this.form.reset();
                 
-                // Track conversion (if you use analytics)
-                if (typeof gtag !== 'undefined') {
-                    gtag('event', 'form_submission', {
-                        'event_category': 'contact',
-                        'event_label': 'contact_form'
-                    });
-                }
+                window.BalloonciniAnalytics?.trackEnquiry('quote_form');
             } else {
                 this.showStatus('error', result.error || 'Something went wrong. Please try again or contact us directly.');
             }
@@ -277,7 +271,8 @@ class AssessmentHandler {
             
             const result = await response.json();
             
-            if (response.ok) {
+            if (response.ok && result.success === true) {
+                window.BalloonciniAnalytics?.trackEnquiry('assessment_form');
                 this.showStatus('success', 'Assessment received! We will be in touch shortly with your results.');
                 this.form.reset();
                 this.selectedFiles = []; // Clear files

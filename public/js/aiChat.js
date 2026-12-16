@@ -680,6 +680,9 @@ class AIChat {
         } else if (toolName === 'fetch_webpage') {
             this.renderWebpageAnalysis(toolResult);
         } else if (toolName === 'request_callback') {
+            if (toolResult?.success === true && toolResult.referenceId) {
+                window.BalloonciniAnalytics?.trackEnquiry('chat_callback', { chatReference: toolResult.referenceId });
+            }
             this.renderCallbackConfirmation(toolResult);
         }
     }
