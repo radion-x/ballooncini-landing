@@ -704,3 +704,25 @@ document.addEventListener('DOMContentLoaded', () => {
     onResize();
 })();
 
+
+// Keep the preview out of site navigation until checkout is enabled.
+fetch('/api/shop/config').then(r => r.ok ? r.json() : {}).then(({ live }) => {
+    if (!live) return;
+    const desktop = document.querySelector('.nav-links');
+    const mobile = document.querySelector('.mob-nav');
+    if (desktop) {
+        const li = document.createElement('li');
+        const link = document.createElement('a');
+        link.href = '/shop/';
+        link.textContent = 'Shop';
+        li.append(link);
+        desktop.prepend(li);
+    }
+    if (mobile) {
+        const link = document.createElement('a');
+        link.className = 'mob-nav-item';
+        link.href = '/shop/';
+        link.textContent = 'Shop bouquets & arches';
+        mobile.prepend(link);
+    }
+}).catch(() => {});

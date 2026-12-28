@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en-AU">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width,initial-scale=1" />
+        <meta name="robots" content="noindex" />
+        <title>Bouquets &amp; arches | Ballooncini Haberfield</title>
+        <link rel="icon" href="/favicon.svg" />
+        <link rel="stylesheet" href="/shop/shop.css" />
+        <script src="/shop/shop.js" defer></script>
+    </head>
+    <body>
+        <div id="preview" hidden>Shop preview · Ordering and payments are off</div>
+        <header>
+            <div class="wrap bar">
+                <a href="/" aria-label="Ballooncini home"
+                    ><img class="logo" src="/images/ballooncini_logo%204.png" alt="Ballooncini"
+                /></a>
+                <a class="call" href="tel:0297167600">(02) 9716 7600</a>
+                <button class="cartButton" id="basket">
+                    <svg
+                        viewBox="0 0 24 24"
+                        width="21"
+                        height="21"
+                        stroke="currentColor"
+                        fill="none"
+                        stroke-width="1.8"
+                        aria-hidden="true"
+                    >
+                        <path d="M4 7h16l1 14H3L4 7ZM8 10V6a4 4 0 1 1 8 0v4" />
+                    </svg>
+                    Cart <span id="count">0</span>
+                </button>
+            </div>
+        </header>
+        <main class="wrap">
+            <div id="message" role="alert"></div>
+            <section id="shop">
+                <div class="intro">
+                    <div>
+                        <p class="eyebrow">Haberfield studio · Sydney delivery</p>
+                        <h1>Bouquets <em>&amp;</em> arches</h1>
+                    </div>
+                    <p>
+                        Pick a design, then check delivery to your suburb. For a custom installation,
+                        <a href="/#consultation-form">ask the studio</a>.
+                    </p>
+                </div>
+                <div class="filters">
+                    <nav aria-label="Shop by collection" id="groups">
+                        <button data-group="all" aria-pressed="true">All designs</button>
+                        <button data-group="gifts" aria-pressed="false">Gift bouquets</button>
+                        <button data-group="table" aria-pressed="false">Table &amp; floor</button>
+                        <button data-group="arches" aria-pressed="false">Arches</button>
+                    </nav>
+                    <input
+                        id="search"
+                        type="search"
+                        aria-label="Find a design"
+                        placeholder="Search by occasion or colour"
+                    />
+                </div>
+                <p id="results" role="status">Checking designs and prices…</p>
+                <div id="products"></div>
+                <button hidden id="more" class="secondary">Show more designs</button>
+            </section>
+            <section id="cart" hidden>
+                <button class="back" type="button">← Keep shopping</button>
+                <h1>Your cart</h1>
+                <div class="layout">
+                    <div>
+                        <div id="lines"></div>
+                        <form id="delivery" class="panel">
+                            <h2>Check delivery</h2>
+                            <div class="pair">
+                                <label
+                                    >Suburb<input
+                                        name="city"
+                                        maxlength="80"
+                                        required
+                                        autocomplete="shipping address-level2"
+                                        placeholder="Haberfield"
+                                /></label>
+                                <label
+                                    >NSW postcode<input
+                                        name="postcode"
+                                        maxlength="4"
+                                        required
+                                        autocomplete="shipping postal-code"
+                                        inputmode="numeric"
+                                        pattern="2[0-9]{3}"
+                                        placeholder="2045"
+                                /></label>
+                                <label>Delivery date<input name="date" type="date" required /></label>
+                                <label
+                                    >Time in Sydney<select name="slot" required disabled>
+                                        <option value="">Select a date first</option>
+                                    </select></label
+                                >
+                            </div>
+                            <p id="deliveryNote" role="status"></p>
+                            <button class="secondary" type="submit">Check delivery &amp; total</button>
+                        </form>
+                        <form id="details" hidden class="panel">
+                            <h2>Delivery details</h2>
+                            <div id="recipient" class="pair"></div>
+                            <label
+                                >Gift card message (optional)<textarea
+                                    name="gift"
+                                    maxlength="300"
+                                    rows="2"
+                                ></textarea>
+                            </label>
+                            <label
+                                >Delivery instructions or venue details (optional)<textarea
+                                    name="notes"
+                                    maxlength="750"
+                                    rows="3"
+                                ></textarea>
+                            </label>
+                            <h2>Billing details</h2>
+                            <label
+                                >Email for your receipt<input
+                                    name="email"
+                                    type="email"
+                                    required
+                                    maxlength="190"
+                                    autocomplete="email"
+                            /></label>
+                            <label class="check"
+                                ><input type="checkbox" name="same" checked /> Use delivery details for
+                                billing</label
+                            >
+                            <div id="billing" class="pair" hidden></div>
+                            <label class="check"
+                                ><input name="terms" type="checkbox" required /><span
+                                    >I agree to the
+                                    <a
+                                        href="https://ballooninflation.com.au/terms-and-conditions/"
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        >order terms</a
+                                    >
+                                    and understand that Balloon Inflation will receive my order details and
+                                    process payment through Eway.</span
+                                ></label
+                            >
+                            <p id="finalTotal"></p>
+                            <button class="primary" type="submit" id="pay">Continue to payment</button>
+                            <p id="payNote" role="status"></p>
+                        </form>
+                    </div>
+                    <aside class="panel">
+                        <h2>Order summary</h2>
+                        <div id="totals" aria-live="polite"></div>
+                        <p>Prices in Australian dollars. Choose a delivery window to check any extra fees.</p>
+                        <p>
+                            Pay on <strong>ballooninflation.com.au</strong> with Eway and return here for
+                            confirmation. Your receipt will show both order numbers.
+                        </p>
+                    </aside>
+                </div>
+            </section>
+            <section id="confirmation" hidden class="panel">
+                <div id="status" role="status"></div>
+                <button hidden class="secondary" id="recheck">Check payment again</button>
+                <p>For help with an order, call <a href="tel:0297167600">(02) 9716 7600</a>.</p>
+                <button class="back">← Back to the shop</button>
+            </section>
+        </main>
+        <footer class="wrap">
+            Ballooncini · 169 Ramsay Street, Haberfield NSW 2045 <a href="tel:0297167600">(02) 9716 7600</a>
+            <a href="/privacy-policy-2/">Privacy</a>
+        </footer>
+        <dialog id="design" aria-labelledby="title">
+            <button id="close" type="button" aria-label="Close product">×</button>
+            <div class="designLayout">
+                <div id="picture"></div>
+                <form id="configure">
+                    <p class="eyebrow" id="collection"></p>
+                    <h2 id="title"></h2>
+                    <div id="description"></div>
+                    <div id="choices"></div>
+                    <label class="qty"
+                        >Quantity <input type="number" min="1" max="99" required value="1" id="qty"
+                    /></label>
+                    <p id="selection" role="status"></p>
+                    <button class="primary" id="add" disabled>Add to cart</button>
+                    <p class="small">
+                        Need a different size, a logo or a custom design?
+                        <a href="/#consultation-form">Request a quote</a>.
+                    </p>
+                </form>
+            </div>
+        </dialog>
+    </body>
+</html>

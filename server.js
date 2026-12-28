@@ -10,6 +10,15 @@ const initDatabase = require('./db/init');
 const app = express();
 const PORT = process.env.PORT || 3000;
 
+// Keep the shop same-origin, separate from the older cross-origin enquiry endpoints.
+app.use('/api/shop', require('./routes/shop')(require('./db/pool')));
+app.use(['/shop', '/admin/orders.html'], (req, res, next) => {
+    res.set({ 'X-Robots-Tag': 'noindex', 'Referrer-Policy': 'no-referrer',
+        'Cache-Control': 'no-store', 'X-Frame-Options': 'DENY',
+        'Content-Security-Policy': "default-src 'self'; frame-ancestors 'none'; object-src 'none'; base-uri 'none'; form-action 'self'; img-src 'self' https://ballooninflation.com.au; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com" });
+    next();
+});
+
 // Middleware
 app.use(cors());
 app.use(express.json());

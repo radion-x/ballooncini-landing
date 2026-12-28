@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en-AU">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width,initial-scale=1" />
+        <title>Ballooncini orders</title>
+        <link rel="stylesheet" href="/shop/shop.css" />
+        <script defer src="/admin/orders.js"></script>
+    </head>
+    <body>
+        <main class="wrap">
+            <div class="intro">
+                <h1>Ballooncini orders</h1>
+                <a href="/admin/callbacks.html">Enquiries</a>
+            </div>
+            <form id="login" class="panel">
+                <label
+                    >Studio dashboard password<input
+                        type="password"
+                        autocomplete="current-password"
+                        required
+                        id="password"
+                /></label>
+                <button class="secondary">Show orders</button>
+            </form>
+            <section hidden id="tools" class="filters">
+                <form>
+                    <label
+                        >Ballooncini reference<input
+                            type="search"
+                            id="reference"
+                            placeholder="BC-…"
+                            pattern="BC-[0-9A-Fa-f]{16}"
+                    /></label>
+                    <button class="secondary">Find order</button>
+                </form>
+                <button id="all">Latest 100</button>
+                <button id="logout">Sign out</button>
+            </section>
+            <p role="status" id="results"></p>
+            <div id="orders"></div>
+        </main>
+    </body>
+</html>
