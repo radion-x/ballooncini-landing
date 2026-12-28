@@ -8,12 +8,13 @@ const mobileMenuToggle = document.querySelector('.mobile-menu-toggle');
 const mobMenu = document.getElementById('mobMenu');
 const mobBackdrop = document.getElementById('mobBackdrop');
 const mobClose = document.getElementById('mobClose');
-const MOBILE_BREAKPOINT = 768;
+const MOBILE_BREAKPOINT = 1024;
 
 const isMobileView = () => window.matchMedia(`(max-width: ${MOBILE_BREAKPOINT}px)`).matches;
 
 const setHamburgerState = (isActive) => {
     if (!mobileMenuToggle) return;
+    mobileMenuToggle.setAttribute('aria-expanded', String(isActive));
     const spans = mobileMenuToggle.querySelectorAll('span');
     if (isActive) {
         spans[0].style.transform = 'rotate(45deg) translate(5px, 5px)';
@@ -28,6 +29,7 @@ const setHamburgerState = (isActive) => {
 
 const openMobMenu = () => {
     if (!mobMenu) return;
+    mobMenu.inert = false;
     mobMenu.classList.add('active');
     mobMenu.setAttribute('aria-hidden', 'false');
     if (mobBackdrop) mobBackdrop.classList.add('active');
@@ -38,6 +40,7 @@ const openMobMenu = () => {
 
 const closeMobMenu = () => {
     if (!mobMenu) return;
+    mobMenu.inert = true;
     mobMenu.classList.remove('active');
     mobMenu.setAttribute('aria-hidden', 'true');
     if (mobBackdrop) mobBackdrop.classList.remove('active');
@@ -54,7 +57,13 @@ if (mobileMenuToggle) {
     });
 }
 
-if (mobClose) mobClose.addEventListener('click', closeMobMenu);
+if (mobClose) mobClose.addEventListener('click', () => {
+    closeMobMenu();
+    mobileMenuToggle?.focus();
+});
+document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && mobMenu?.classList.contains('active')) mobClose?.click();
+});
 if (mobBackdrop) mobBackdrop.addEventListener('click', closeMobMenu);
 
 // Close on any mob-nav link or CTA click
@@ -703,26 +712,3 @@ document.addEventListener('DOMContentLoaded', () => {
     window.addEventListener('resize', onResize);
     onResize();
 })();
-
-
-// Keep the preview out of site navigation until checkout is enabled.
-fetch('/api/shop/config').then(r => r.ok ? r.json() : {}).then(({ live }) => {
-    if (!live) return;
-    const desktop = document.querySelector('.nav-links');
-    const mobile = document.querySelector('.mob-nav');
-    if (desktop) {
-        const li = document.createElement('li');
-        const link = document.createElement('a');
-        link.href = '/shop/';
-        link.textContent = 'Shop';
-        li.append(link);
-        desktop.prepend(li);
-    }
-    if (mobile) {
-        const link = document.createElement('a');
-        link.className = 'mob-nav-item';
-        link.href = '/shop/';
-        link.textContent = 'Shop bouquets & arches';
-        mobile.prepend(link);
-    }
-}).catch(() => {});

@@ -8,6 +8,7 @@ module.exports = function shop(pool, env = process.env, remote) {
     const enabled =
         /^[a-f0-9]{64}$/.test(key || '') && ['preview', 'live'].includes(env.BALLOONCINI_STORE_MODE);
     const live = enabled && env.BALLOONCINI_STORE_MODE === 'live';
+    router.live = live;
     const call = remote || bridge(key);
     const service = orders(pool, call, key);
     const cache = new Map(),

@@ -101,7 +101,9 @@
     justify-content: space-evenly;
     padding: 0.5rem 2.5rem;
     gap: 0;
-    overflow: hidden;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
 }
 .mob-nav-item {
     display: flex;
@@ -127,6 +129,13 @@
 .mob-menu.active .mob-nav-item:nth-child(3) { transition-delay: 0.22s; }
 .mob-menu.active .mob-nav-item:nth-child(4) { transition-delay: 0.27s; }
 .mob-menu.active .mob-nav-item:nth-child(5) { transition-delay: 0.32s; }
+.mob-menu.active .mob-nav-item:nth-child(6) { transition-delay: 0.37s; }
+.mob-nav .mob-shop { border-left-color: #bf126c; }
+.mob-nav .mob-shop .mob-nav-label, .mob-nav .mob-shop .mob-nav-num { color: #b21766; }
+@media (max-height: 760px) {
+    .mob-nav .mob-nav-label { font-size: 1.65rem; }
+    .mob-nav .mob-nav-item { padding-block: .36rem; }
+}
 
 .mob-nav-num {
     font-family: 'Plus Jakarta Sans', sans-serif;
@@ -220,7 +229,7 @@
 }
 
 /* Force-hide on desktop */
-@media (min-width: 769px) {
+@media (min-width: 1025px) {
     .mob-backdrop,
     .mob-menu { display: none !important; }
 }
@@ -468,4 +477,24 @@
 @media (min-width: 601px) and (max-width: 900px) {
     .ig-post-card { flex: 0 0 calc(50% - 10px) }
 }
+}
+/* The same menu opens on phones and tablets. Leave room for the home indicator. */
+.mob-menu-inner { padding-bottom: env(safe-area-inset-bottom); }
+.mob-menu .mob-nav { padding: .5rem clamp(1.25rem, 6vw, 3rem) !important; }
+.mob-nav-item, .mobile-menu-toggle { min-height: 48px; }
+.mobile-menu-toggle { min-width: 44px; justify-content: center; align-items: center; }
+.mob-close { width: 48px; height: 48px; }
+.mob-nav-num { color: #ae1765; font-size: .75rem; letter-spacing: .13em; }
+body.menu-open { overflow: hidden; }
+@media (max-width: 1024px) {
+    .nav-links { display: none; }
+    .mob-menu-inner { min-height: 0; }
+}
+@media (max-height: 560px) {
+    .mob-menu-inner { overflow-y: auto; }
+    .mob-menu .mob-nav { flex: 0 0 auto; }
+    .mob-menu-top { position: sticky; top: 0; z-index: 2; background: var(--bg-primary); padding: .5rem 1.25rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .mob-menu, .mob-menu .mob-nav-item, .mobile-menu-toggle span { transition: none !important; }
 }

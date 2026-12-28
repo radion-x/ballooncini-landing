@@ -117,6 +117,14 @@ nav{padding:1rem 0}
 .nav-links li{flex-shrink:0}
 .nav-links a{padding:.625rem 1.125rem;color:var(--text-primary);text-decoration:none;font-weight:600;font-size:.9rem;border-radius:var(--radius-full);transition:all .25s ease;white-space:nowrap}
 .nav-links a:hover,.nav-links a.active{background:var(--pink-pale);color:var(--pink)}
+.nav-links a.shop-link{display:inline-flex;align-items:center;gap:6px;color:#a70b59;background:#ffebf4;font-weight:750}
+.nav-links a.shop-link:hover,.nav-links a.shop-link:focus-visible{background:#ad155d;color:white}
+@media(min-width:1025px) and (max-width:1230px){
+.nav-container .nav-links a{padding:.6rem .55rem;font-size:.82rem}
+.nav-container .nav-cta{gap:.75rem;white-space:nowrap}
+.nav-container .nav-cta .btn-primary{padding:.65rem .9rem}
+.nav-container .logo img{max-width:172px}
+}
 .nav-item-dropdown{position:relative}
 .dropdown-menu{display:none;position:absolute;top:100%;left:0;min-width:250px;background:#fff;border:1px solid rgba(233,30,140,.1);border-radius:var(--radius-md);padding:.5rem 0;list-style:none;box-shadow:var(--shadow-elevated);z-index:1001;opacity:0;visibility:hidden;transform:translateY(-10px);transition:opacity .2s,transform .2s,visibility .2s}
 .nav-item-dropdown:hover .dropdown-menu{display:block;opacity:1;visibility:visible;transform:translateY(0)}

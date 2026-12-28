@@ -7,8 +7,8 @@ The main site serves the shop at `/shop/`. The Sydney WooCommerce site hosts the
 The application reads `BALLOONCINI_STORE_MODE` and `BALLOONCINI_STORE_KEY` at runtime. The Sydney site uses the Ballooncini orders plugin with per-site options `ballooncini_store_mode` and `ballooncini_store_key`. The shared value is a dedicated random 64-character hex signing key. Keep it out of browser code, logs, Git and build arguments.
 
 - Off is the app default.
-- Preview enables catalogue, option, delivery and price requests. It keeps the shop out of the main navigation. Anyone with the URL can view it. Personal details and payment are disabled.
-- Live requires both the application and the Sydney plugin to be set to `live`. Confirm Eway's approval of the two-domain purchase flow, merchant identity, statement wording and customer correspondence before enabling it. Rehearse the gateway handoff in an isolated Eway sandbox. Leave the existing production gateway settings alone.
+- Preview enables catalogue, option, delivery and price requests. It keeps the shop out of navigation and sends a noindex header. Anyone with the URL can view it. Personal details and payment are disabled.
+- Live requires both the application and the Sydney plugin to be set to `live`. Only Balloon Inflation connects to the existing gateway. The live route uses its standard WooCommerce payment page. No separate Eway configuration is installed on Ballooncini. Eway has not confirmed this particular referral arrangement or statement wording. No Eway sandbox or real charge has been made during setup. Leave the existing production gateway settings alone.
 
 Install the plugin on site 1 only. Run `npm run db:shop` with the main app database configuration before rollout. The migration adds the order table and index without altering lead data. Verify the plugin is active, the API can price a mixed cart and the other regional stores remain unaffected.
 

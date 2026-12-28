@@ -4,24 +4,30 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Privacy Policy - Ballooncini</title>
-    <link rel="stylesheet" href="/css/styles.css">
+    <link rel="stylesheet" href="/css/styles.css?v=20261228">
+    <link rel="stylesheet" href="/css/mobile.css?v=20261228">
     <script defer src="/js/analytics.js?v=20261216" data-measurement-id="G-1PBVV3M6VB"></script>
 </head>
 <body>
     <header>
-        <nav class="container">
-            <div class="nav-content">
+        <nav>
+            <div class="container nav-container">
                 <a href="/" class="logo">
                     <span style="font-weight: 700; font-size: 1.5rem;">BALLOONCINI</span>
                 </a>
                 <div class="nav-links">
                     <a href="/" class="nav-link">Home</a>
+                    <!-- shop --><a class="shop-link" href="/shop/" aria-label="Shop bouquets and arches"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M4 7h16l1 14H3L4 7ZM8 10V6a4 4 0 1 1 8 0v4"/></svg>Shop</a><!-- /shop -->
                     <a href="/#services" class="nav-link">Services</a>
                     <a href="/contact/" class="nav-link">Contact</a>
                 </div>
+                <button class="mobile-menu-toggle" aria-label="Toggle menu" aria-controls="mobMenu" aria-expanded="false">
+                    <span></span><span></span><span></span>
+                </button>
             </div>
         </nav>
     </header>
+    <!-- mobile-navigation -->
 
     <main style="padding: 120px 0 4rem;">
         <div class="container" style="max-width: 800px;">
@@ -32,6 +38,11 @@
                 <p style="color: var(--text-secondary); line-height: 1.8;">Our website address is: https://ballooncini.com.au.</p>
             </section>
 
+            <section style="margin-bottom: 2rem;">
+                <h2 style="font-size: 1.5rem; font-weight: 700; margin-bottom: 1rem;">Online orders</h2>
+                <p>When you continue to payment, we send your basket, billing and delivery details, contact information, gift message, instructions and IP address to Balloon Inflation. Balloon Inflation uses WooCommerce to manage the order, delivery, order emails and refunds. You enter card details on Balloon Inflation’s payment page through Eway. Ballooncini does not receive your card details.</p>
+                <p>Ballooncini stores your item selections, delivery window, totals, order references and payment and refund status to track the purchase. Your basket is kept in your browser tab for the session.</p>
+            </section>
             <section style="margin-bottom: 2rem;">
                 <h2 style="font-size: 1.5rem; font-weight: 700; margin-bottom: 1rem;">Comments</h2>
                 <p style="color: var(--text-secondary); line-height: 1.8;">
@@ -112,6 +123,6 @@
     </footer>
 
     <script src="/js/aiChat.js"></script>
-    <script src="/js/main.js"></script>
+    <script src="/js/main.js?v=20261228"></script>
 </body>
 </html>

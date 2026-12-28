@@ -226,3 +226,29 @@ pgTest('reconciliation catches an interrupted return without relying on browser 
     await app.reconcile();
     assert.equal((await app.lookup(created.reference)).payment, 'paid');
 });
+
+test('live menus link to the shop on every page and preview stays unlisted', async () => {
+    for (const mode of ['live', 'preview', 'off']) {
+        const app = express();
+        const api = shop({}, { BALLOONCINI_STORE_KEY: key, BALLOONCINI_STORE_MODE: mode });
+        app.use(require('../routes/sitePages')(api.live));
+        const server = app.listen(0, '127.0.0.1');
+        await new Promise((resolve) => server.once('listening', resolve));
+        try {
+            for (const path of ['/', '/index.html', '/contact/', '/privacy-policy-2/']) {
+                const response = await fetch('http://127.0.0.1:' + server.address().port + path);
+                assert.equal(response.status, 200);
+                const html = await response.text();
+                assert.equal(html.match(/id="mobMenu"/g)?.length, 1);
+                assert.equal(html.includes('class="shop-link"'), mode === 'live');
+                assert.equal(html.includes('class="mob-nav-item mob-shop"'), mode === 'live');
+                assert.equal((html.match(/href="\/shop\/"/g) || []).length,
+                    mode === 'live' ? (path === '/' || path === '/index.html' ? 3 : 2) : 0);
+                if (path.includes('contact') || path.includes('privacy'))
+                    assert.match(html, /href="\/#services" class="mob-nav-item"/);
+            }
+        } finally {
+            server.close();
+        }
+    }
+});

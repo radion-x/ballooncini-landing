@@ -34,16 +34,23 @@ function element(tag, content, className) {
 }
 
 async function api(path, body) {
-    const r = await fetch(
-        '/api/shop/' + path,
-        body
-            ? {
-                  method: 'POST',
-                  headers: { 'Content-Type': 'application/json' },
-                  body: JSON.stringify(body),
-              }
-            : {}
-    );
+    let r;
+    try {
+        r = await fetch(
+            '/api/shop/' + path,
+            body
+                ? {
+                      method: 'POST',
+                      headers: { 'Content-Type': 'application/json' },
+                      body: JSON.stringify(body),
+                  }
+                : {}
+        );
+    } catch {
+        throw new Error(path === 'orders'
+            ? 'We lost the connection before we could confirm your order. Reconnect and try again with the same details.'
+            : 'Check your internet connection and try again.');
+    }
     const result = await r.json().catch(() => ({}));
     if (!r.ok) throw new Error(result.error || 'The shop is unavailable. Please call (02) 9716 7600.');
     return result;
@@ -458,6 +465,10 @@ form.same.onchange = () => {
 $('details').onsubmit = async (e) => {
     e.preventDefault();
     if (!live || !latest || placing) return;
+    if (navigator.onLine === false) {
+        $('payNote').textContent = 'You’re offline. Reconnect before continuing to payment.';
+        return;
+    }
     const entries = [...new FormData(e.target)];
     const address = (prefix) =>
         Object.fromEntries(
@@ -482,10 +493,18 @@ $('details').onsubmit = async (e) => {
     try {
         const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(JSON.stringify(body)));
         const attemptKey = 'bc-attempt-' + Array.from(new Uint8Array(digest)).join('-');
-        body.attempt = sessionStorage.getItem(attemptKey) || crypto.randomUUID();
-        sessionStorage.setItem(attemptKey, body.attempt);
+        try {
+            body.attempt = sessionStorage.getItem(attemptKey) || crypto.randomUUID();
+            sessionStorage.setItem(attemptKey, body.attempt);
+        } catch {
+            throw new Error('Allow website storage in your browser to continue to payment.');
+        }
         const result = await api('orders', body);
-        sessionStorage.setItem('bc-checkout-ref', result.reference);
+        try {
+            sessionStorage.setItem('bc-checkout-ref', result.reference);
+        } catch {
+            // The payment link is already valid even if the cart cannot be cleared on return.
+        }
         if (result.paymentUrl) location.assign(result.paymentUrl);
         else location.hash = 'order/' + result.reference + '/' + result.proof;
     } catch (error) {
@@ -559,7 +578,10 @@ async function init() {
         delivery.date.max = end.toISOString().slice(0, 10);
         render();
     } catch (error) {
-        $('results').textContent = error.message;
+        $('results').textContent = error.message + ' ';
+        const retry = element('button', 'Reload shop', 'secondary');
+        retry.onclick = () => location.reload();
+        $('results').append(retry);
     }
 }
 init();
