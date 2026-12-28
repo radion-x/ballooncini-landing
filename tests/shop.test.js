@@ -252,3 +252,36 @@ test('live menus link to the shop on every page and preview stays unlisted', asy
         }
     }
 });
+
+test('each published design has three matching local images and retains live checkout data', () => {
+    const shopPhotos = require('../services/shopPhotos');
+    const folder = __dirname + '/../public/images/shop';
+    const files = fs.readdirSync(folder).filter((name) => name.endsWith('.webp'));
+    const ids = new Set(files.map((name) => Number(name.split('-')[0])));
+    assert.ok(ids.size >= 155);
+    assert.equal(files.length, ids.size * 3);
+    for (const id of ids) {
+        const original = { id, name: 'Test design', image: 'supplier', base: 12000 };
+        const photo = shopPhotos(original);
+        assert.equal(photo.base, original.base);
+        assert.equal(photo.name, original.name);
+        assert.equal(photo.id, original.id);
+        assert.match(photo.image, /^\/images\/shop\/\d+-[a-f0-9]{10}-(480|704)\.webp$/);
+        assert.equal(photo.supplier, id === 594);
+        assert.ok(photo.large.endsWith(photo.supplier ? '-600.webp' : '-1040.webp'));
+        assert.equal(photo.srcset.split(', ').length, 3);
+        for (const source of photo.srcset.split(', ')) {
+            const [file, size] = source.split(' ');
+            assert.ok(file.startsWith('/images/shop/' + id + '-'));
+            const image = fs.readFileSync(__dirname + '/../public' + file);
+            assert.equal(image.subarray(8, 12).toString(), 'WEBP');
+            const expected = Number(size.slice(0, -1));
+            assert.equal(image.subarray(12, 16).toString(), 'VP8 ');
+            assert.equal(image.readUInt16LE(26) & 0x3fff, expected);
+            assert.equal(image.readUInt16LE(28) & 0x3fff, expected);
+        }
+        assert.equal(original.image, 'supplier');
+    }
+    const other = { id: 100000000, image: 'supplier' };
+    assert.equal(shopPhotos(other), other);
+});

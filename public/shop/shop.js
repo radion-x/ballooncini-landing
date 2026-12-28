@@ -56,12 +56,24 @@ async function api(path, body) {
     return result;
 }
 
-function art(item) {
+function art(item, view = 'card') {
     const box = element('div', '', 'art');
     if (item?.image) {
+        if (item.supplier) box.classList.add('studio');
         const img = element('img');
         img.alt = '';
-        img.loading = 'lazy';
+        img.loading = view === 'hero' || view === 'detail' ? 'eager' : 'lazy';
+        img.decoding = 'async';
+        if (view === 'hero') img.fetchPriority = 'high';
+        if (item.srcset) {
+            img.width = img.height = 704;
+            img.sizes = view === 'cart'
+                ? '(max-width: 680px) 68px, 112px'
+                : view === 'detail'
+                  ? '(max-width: 680px) min(66vw, 300px), min(40vw, 390px)'
+                  : '(max-width: 680px) 44vw, (max-width: 960px) 29vw, min(22vw, 290px)';
+            img.srcset = item.srcset;
+        }
         img.src = item.image;
         img.onerror = () => {
             box.textContent = 'Photo unavailable';
@@ -106,7 +118,7 @@ function render() {
     for (const p of matching.slice(0, shown)) {
         const button = element('button', '', 'card');
         button.append(
-            art(p),
+            art(p, $('products').childElementCount < 2 ? 'hero' : 'card'),
             element('span', p.name, 'name'),
             element('span', p.base ? money(p.base) : 'Choose size for price', 'price')
         );
@@ -133,6 +145,10 @@ $('more').onclick = () => {
     render();
 };
 $('close').onclick = () => $('design').close();
+$('exitImage').onclick = () => $('enlarged').close();
+$('enlarged').onclick = (e) => {
+    if (e.target === $('enlarged')) $('enlarged').close();
+};
 $('design').onclose = () => {
     generation++;
 };
@@ -195,7 +211,22 @@ function optionFields(fields) {
 async function openDesign(p) {
     const current = ++generation;
     selected = p;
-    $('picture').replaceChildren(art(p));
+    const picture = art(p, 'detail');
+    $('picture').replaceChildren(picture);
+    if (p.large) {
+        const enlarge = element('button', null, 'enlarge');
+        enlarge.type = 'button';
+        enlarge.setAttribute('aria-label', 'Enlarge ' + p.name);
+        enlarge.append(picture);
+        enlarge.onclick = () => {
+            $('enlarged').classList.toggle('studio', !!p.supplier);
+            $('largeImage').alt = p.name;
+            $('largeImage').src = p.large;
+            $('enlarged').showModal();
+        };
+        const caption = p.supplier ? 'Colours and prints may vary.' : 'Illustration only. Colours and prints may vary.';
+        $('picture').replaceChildren(enlarge, element('p', caption, 'caption'));
+    }
     $('collection').textContent = labels[p.group];
     $('title').textContent = p.name;
     $('choices').replaceChildren();
@@ -361,7 +392,7 @@ function viewCart() {
         };
         quantity.append(input);
         const amount = element('strong', money(line.amount));
-        box.append(art(design), title, amount, quantity);
+        box.append(art(design, 'cart'), title, amount, quantity);
         $('lines').append(box);
     });
 }

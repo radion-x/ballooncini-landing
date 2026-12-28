@@ -20,6 +20,10 @@ Install the plugin on site 1 only. Run `npm run db:shop` with the main app datab
 4. WooCommerce creates one pending guest order. The browser visits its order payment page. The plugin identifies the source on the payment page, Eway description, WooCommerce notifications and invoice emails. WooCommerce may ask the customer to verify their email. It controls delivery, the payment record and refunds.
 5. After a successful payment the browser returns to Ballooncini. The server checks the reference, WooCommerce order ID, amount, currency, transaction and refund data. A return URL alone cannot establish payment. No separate Ballooncini receipt is sent.
 
+## Catalogue images
+
+The catalogue uses local product illustrations indexed by the WooCommerce product ID. Each design needs a matching 384, 704 and 1040 pixel square WebP in `public/images/shop`. Use `<id>-<first ten hex characters of the master file SHA256>-<width>.webp`. The 600 pixel supplier photo for 594 uses 384, 480 and 600 instead, with a separate studio backdrop. Replace all three sizes together and remove the previous set for that ID. A new or incomplete set falls back to the supplier image. The colour selector retains the actual supplier swatches. Review the illustration when the supplier changes any inclusions or print.
+
 ## Staff and recovery
 
 Open `/admin/orders.html` with the main site dashboard password. Use the Ballooncini reference to find an order or open the linked WooCommerce record. Check the WooCommerce timeline and Eway transaction before retrying anything marked review. Process refunds in WooCommerce. The link between the two admin views requires each site's existing sign-in.

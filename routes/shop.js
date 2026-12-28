@@ -1,4 +1,5 @@
 const express = require('express');
+const shopPhotos = require('../services/shopPhotos');
 const { isIP } = require('node:net');
 const { bridge, orders, cartInput, checkQuote, day, same, REF } = require('../services/balloonShop');
 
@@ -66,7 +67,10 @@ module.exports = function shop(pool, env = process.env, remote) {
     router.get(
         '/catalogue',
         api(async () => ({
-            ...(await cached('catalogue', 180, () => call('catalogue'))),
+            ...(await cached('catalogue', 180, async () => {
+                const source = await call('catalogue');
+                return { ...source, items: source.items.map(shopPhotos) };
+            })),
             live,
         }))
     );

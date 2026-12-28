@@ -498,3 +498,8 @@ body.menu-open { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) {
     .mob-menu, .mob-menu .mob-nav-item, .mobile-menu-toggle span { transition: none !important; }
 }
+@media (max-width: 360px) {
+    header .nav-container .logo img { max-width: 106px; object-fit: contain; }
+    header .nav-cta .phone-link { padding-inline: 8px !important; font-size: .75rem !important; }
+}
+.nav-links a.shop-link { min-height: 44px; }

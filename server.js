@@ -36,6 +36,11 @@ app.use((req, res, next) => {
 
 app.use(require('./routes/sitePages')(shop.live));
 
+// These image URLs include a content hash. Cached versions can survive redeployments.
+app.use('/images/shop', express.static(path.join(__dirname, 'public/images/shop'), {
+    maxAge: '1y', immutable: true, index: false
+}));
+
 // Serve static files from public directory
 app.use(express.static(path.join(__dirname, 'public')));
 
