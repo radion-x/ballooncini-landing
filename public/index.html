@@ -14,6 +14,8 @@
     <link rel="stylesheet" href="css/mobile.css?v=20261228b">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
     <script defer src="/js/analytics.js?v=20261216" data-measurement-id="G-1PBVV3M6VB"></script>
+    <link rel="stylesheet" href="/css/event-hero.css">
+    <script defer src="/js/event-hero.js"></script>
 </head>
 <body>
     <!-- Header & Navigation -->
@@ -102,53 +104,37 @@
     </div>
 
     <!-- Hero Section -->
-    <section id="home" class="hero">
-        <div class="hero-balloons">
-            <div class="floating-balloon"></div>
-            <div class="floating-balloon"></div>
-            <div class="floating-balloon"></div>
-            <div class="floating-balloon"></div>
-            <div class="floating-balloon"></div>
-            <div class="floating-balloon"></div>
-        </div>
-        <div class="container">
-            <div class="hero-content">
-                <div class="hero-badge-top">🎈 Sydney's Favourite Balloon Decorators Since 1997</div>
-                <h1>Make Every <span class="highlight">Celebration</span> <span class="script-text">Unforgettable</span></h1>
-                <p class="hero-subtitle">Birthdays • Weddings • Corporate Events • Grand Openings</p>
-                <p class="hero-description">From intimate birthday surprises to show-stopping corporate galas, Ballooncini Haberfield has been transforming Sydney's celebrations with breathtaking balloon artistry for nearly 30 years. Every colour. Every theme. Every occasion — made magical.</p>
-                <div class="hero-buttons">
-                    <a href="tel:0297167600" class="btn btn-primary">
-                        <span class="btn-icon">
-                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
-                        </span>
-                        Call (02) 9716 7600
-                    </a>
-                    <a href="#consultation-form" class="btn btn-secondary">Get a Free Quote</a>
+    <section class="bc-intro" id="home" aria-labelledby="intro-heading">
+        <div class="bc-top">
+            <div class="bc-scene">
+                <div class="bc-install">
+                    <img src="images/balloon_gallery_one/11.jpg" width="1080" height="1080" alt="Gold and ivory balloons framing an engagement party backdrop" fetchpriority="high" aria-hidden="false">
+                    <img src="images/balloon_gallery_one/9.jpg" width="1080" height="1080" alt="Sky blue and gold balloons with teddy bears at a baby shower" fetchpriority="low" aria-hidden="true">
+                    <img src="images/balloon_gallery_one/13.jpg" width="1080" height="1080" alt="A jungle first birthday with green and gold balloons and a giant number one" fetchpriority="low" aria-hidden="true">
                 </div>
-                <div class="hero-trust">
-                    <div class="trust-item">
-                        <div class="trust-value">Since 1997</div>
-                        <div class="trust-label">Nearly 30 Years</div>
+                <div class="bc-portfolio">
+                    <div class="bc-choices" role="group" aria-label="Choose an event photo" hidden>
+                        <button type="button" aria-label="Engagement party" aria-pressed="true"><img src="images/balloon_gallery_one/11.jpg" alt=""></button>
+                        <button type="button" aria-label="Baby shower" aria-pressed="false"><img src="images/balloon_gallery_one/9.jpg" alt="" fetchpriority="low"></button>
+                        <button type="button" aria-label="First birthday" aria-pressed="false"><img src="images/balloon_gallery_one/13.jpg" alt="" fetchpriority="low"></button>
                     </div>
-                    <div class="trust-item">
-                        <div class="trust-value">5,000+</div>
-                        <div class="trust-label">Events Decorated</div>
-                    </div>
-                    <div class="trust-item">
-                        <div class="trust-value">⭐ 5.0</div>
-                        <div class="trust-label">Google Rating</div>
-                    </div>
-                    <div class="trust-item">
-                        <div class="trust-value">All Sydney</div>
-                        <div class="trust-label">Delivery & Setup</div>
-                    </div>
+                    <a href="#gallery">View gallery <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+                </div>
+                <img class="bc-pearls" src="images/pearl-balloons.webp" width="480" height="720" alt="">
+            </div>
+            <div class="bc-intro-copy">
+                <p class="bc-place">Sydney since 1997 <span>5,000+ events</span></p>
+                <h1 id="intro-heading">Balloons for <em>every celebration.<svg aria-hidden="true" viewBox="0 0 290 18" fill="none" preserveAspectRatio="none"><path d="M3 15Q126 -4 286 10Q209 7 162 15" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/></svg></em></h1>
+                <p class="bc-lead">Send a birthday bouquet or let our Haberfield team style your next event. We deliver and set up across Sydney.</p>
+                <div class="bc-paths">
+                    <!-- shop --><a href="/shop/" class="bc-buy">Shop balloons <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a><!-- /shop -->
+                    <a href="#consultation-form">Get an event quote</a>
                 </div>
             </div>
         </div>
     </section>
 
-
+    <!-- Shop launch -->
 
     <!-- About Section -->
     <section class="about-section reveal">

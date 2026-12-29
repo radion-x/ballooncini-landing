@@ -244,13 +244,18 @@ test('live menus link to the shop on every page and preview stays unlisted', asy
                 assert.equal(html.includes('class="shop-link"'), mode === 'live');
                 assert.equal(html.includes('class="mob-nav-item mob-shop"'), mode === 'live');
                 assert.equal((html.match(/href="\/shop\/"/g) || []).length,
-                    mode === 'live' ? (path === '/' || path === '/index.html' ? 4 : 2) : 0);
+                    mode === 'live' ? (path === '/' || path === '/index.html' ? 5 : 2) : 0);
                 const featured = mode === 'live' && ['/', '/index.html'].includes(path);
                 assert.equal(html.includes('shop-launch.js'), featured);
                 assert.equal(html.includes('shop-launch.css'), featured);
                 assert.equal((html.match(/class="launch-card"/g) || []).length, featured ? 8 : 0);
                 if (featured) {
-                    assert.ok(html.indexOf('class="shop-launch"') < html.indexOf('class="hero"'));
+                    const hero = html.indexOf('id="home"');
+                    const launch = html.indexOf('class="shop-launch"');
+                    const about = html.indexOf('<!-- About Section -->');
+                    assert.ok(hero > 0 && hero < launch && launch < about);
+                    assert.match(html.slice(hero, launch), /href="\/shop\/" class="bc-buy"/);
+                    assert.match(html.slice(hero, launch), /href="#consultation-form"/);
                     for (const [, id] of html.matchAll(/href="\/shop\/\?design=(\d+)"/g)) {
                         assert.ok(html.includes('/images/shop/' + id + '-'));
                     }

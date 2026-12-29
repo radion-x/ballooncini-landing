@@ -51,8 +51,8 @@ function render(home) {
             </div>
         </div>
     </section>`;
-    return home.replace('</head>', '    <link rel="stylesheet" href="/css/shop-launch.css">\n    <script defer src="/js/shop-launch.js"></script>\n</head>')
-        .replace('<!-- Hero Section -->', section + '\n    <!-- Hero Section -->');
+    return home.replace('</head>', '    <link rel="stylesheet" href="/css/shop-launch.css?v=20261229">\n    <script defer src="/js/shop-launch.js"></script>\n</head>')
+        .replace('<!-- Shop launch -->', section);
 }
 
 module.exports = { ends, render };
