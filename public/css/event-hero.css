@@ -20,10 +20,35 @@
     border-radius: var(--curve);
 }
 .bc-install, .bc-install::after, .bc-install > img { position: absolute; inset: 0 }
-.bc-install { overflow: hidden; border-radius: var(--curve); background: #d7bba9 }
-.bc-install::after { content: ""; background: linear-gradient(0deg, #210d11c9, #210d117a 15%, transparent 32%); pointer-events: none }
+.bc-install { isolation: isolate; overflow: hidden; border-radius: var(--curve); background: #d7bba9 }
+.bc-install::after { z-index: 2; content: ""; background: linear-gradient(0deg, #210d11c9, #210d117a 15%, transparent 32%); pointer-events: none }
 .bc-install > img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 31% }
-.bc-install > img[aria-hidden="true"] { opacity: 0; transform: scale(1.045) }
+.bc-install > img[aria-hidden="true"]:not(.bc-previous) { opacity: 0 }
+.bc-install > img[aria-hidden="false"] { z-index: 1 }
+.bc-rotation {
+    position: absolute;
+    z-index: 1;
+    left: clamp(12px, 1.6vw, 28px);
+    top: clamp(10px, 1.5vw, 24px);
+    width: 44px;
+    height: 44px;
+    border: 0;
+    background: transparent;
+    color: white;
+    cursor: pointer;
+    border-radius: 50%;
+}
+.bc-rotation svg {
+    display: block;
+    margin: auto;
+    border-radius: 50%;
+    background: #27171ac4;
+    box-shadow: inset 0 0 0 1px #ffffff63;
+}
+.bc-rotation:hover svg { background: #27171af2 }
+.bc-rotation:focus-visible { outline: 3px solid white; box-shadow: 0 0 0 5px #6f0842 }
+.bc-play, .bc-scene[data-paused] .bc-pause { display: none }
+.bc-scene[data-paused] .bc-play { display: block }
 .bc-pearls {
     position: absolute;
     top: 3%;
@@ -168,7 +193,9 @@
     .bc-lead { font-size: .88rem }
 }
 @media (prefers-reduced-motion: no-preference) {
-    .bc-install > img { transition: opacity .55s ease, transform 1.1s cubic-bezier(.2,.65,.25,1) }
+    @keyframes bc-crossfade { from { opacity: 0 } to { opacity: 1 } }
+    .bc-enter { animation: bc-crossfade 1.6s ease-in-out }
+    .bc-scene[data-manual] .bc-enter { animation-duration: .5s }
     .bc-pearls { animation: bc-drift 4.5s ease-in-out 1 }
     .bc-intro-copy em path { animation: bc-stroke .9s .32s cubic-bezier(.2,.65,.25,1) both; stroke-dasharray: 1 }
     .bc-choices button { transition: transform .3s }
