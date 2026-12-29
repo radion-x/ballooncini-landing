@@ -150,6 +150,11 @@ $('enlarged').onclick = (e) => {
     if (e.target === $('enlarged')) $('enlarged').close();
 };
 $('design').onclose = () => {
+    const url = new URL(location.href);
+    if (url.searchParams.has('design')) {
+        url.searchParams.delete('design');
+        history.replaceState(history.state, '', url);
+    }
     generation++;
 };
 $('basket').onclick = () => viewCart();
@@ -608,6 +613,12 @@ async function init() {
         end.setUTCDate(end.getUTCDate() + catalogue.days - 1);
         delivery.date.max = end.toISOString().slice(0, 10);
         render();
+        // A payment return always takes precedence over a featured design.
+        const id = new URLSearchParams(location.search).get('design');
+        if (id && !location.hash) {
+            const design = items.find((item) => String(item.id) === id);
+            if (design) openDesign(design);
+        }
     } catch (error) {
         $('results').textContent = error.message + ' ';
         const retry = element('button', 'Reload shop', 'secondary');

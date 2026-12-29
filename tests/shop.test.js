@@ -231,7 +231,8 @@ test('live menus link to the shop on every page and preview stays unlisted', asy
     for (const mode of ['live', 'preview', 'off']) {
         const app = express();
         const api = shop({}, { BALLOONCINI_STORE_KEY: key, BALLOONCINI_STORE_MODE: mode });
-        app.use(require('../routes/sitePages')(api.live));
+        let now = Date.parse('2027-01-31T23:59:59+11:00');
+        app.use(require('../routes/sitePages')(api.live, () => now));
         const server = app.listen(0, '127.0.0.1');
         await new Promise((resolve) => server.once('listening', resolve));
         try {
@@ -243,10 +244,25 @@ test('live menus link to the shop on every page and preview stays unlisted', asy
                 assert.equal(html.includes('class="shop-link"'), mode === 'live');
                 assert.equal(html.includes('class="mob-nav-item mob-shop"'), mode === 'live');
                 assert.equal((html.match(/href="\/shop\/"/g) || []).length,
-                    mode === 'live' ? (path === '/' || path === '/index.html' ? 3 : 2) : 0);
+                    mode === 'live' ? (path === '/' || path === '/index.html' ? 4 : 2) : 0);
+                const featured = mode === 'live' && ['/', '/index.html'].includes(path);
+                assert.equal(html.includes('shop-launch.js'), featured);
+                assert.equal(html.includes('shop-launch.css'), featured);
+                assert.equal((html.match(/class="launch-card"/g) || []).length, featured ? 8 : 0);
+                if (featured) {
+                    assert.ok(html.indexOf('class="shop-launch"') < html.indexOf('class="hero"'));
+                    for (const [, id] of html.matchAll(/href="\/shop\/\?design=(\d+)"/g)) {
+                        assert.ok(html.includes('/images/shop/' + id + '-'));
+                    }
+                }
                 if (path.includes('contact') || path.includes('privacy'))
                     assert.match(html, /href="\/#services" class="mob-nav-item"/);
             }
+            now += 1000;
+            const expired = await fetch('http://127.0.0.1:' + server.address().port + '/');
+            const original = await expired.text();
+            assert.doesNotMatch(original, /shop-launch/);
+            if (mode === 'live') assert.equal(original, fs.readFileSync(__dirname + '/../public/index.html', 'utf8'));
         } finally {
             server.close();
         }
